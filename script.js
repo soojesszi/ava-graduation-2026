@@ -48,14 +48,22 @@ function getScriptUrl() {
 async function submitToGoogleSheet(type, form) {
   const scriptUrl = getScriptUrl();
   const formData = new FormData(form);
-  const payload = Object.fromEntries(formData.entries());
-  payload.type = type;
-  payload.timestamp = new Date().toISOString();
+  formData.append("type", type);
+  formData.append("timestamp", new Date().toISOString());
 
   if (!scriptUrl) {
-    console.warn("Google Apps Script URL is not set yet. Submission preview:", payload);
+    console.warn("Google Apps Script URL is not set yet.");
     return { ok: true, localOnly: true };
   }
+
+  await fetch(scriptUrl, {
+    method: "POST",
+    mode: "no-cors",
+    body: formData
+  });
+
+  return { ok: true };
+}
 
   // no-cors prevents the browser from blocking the request, but it also means we cannot read the response.
   await fetch(scriptUrl, {
