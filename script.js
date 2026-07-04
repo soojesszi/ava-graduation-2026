@@ -5,7 +5,8 @@ function updateCountdown() {
   let diff = EVENT_DATE - now;
 
   if (diff <= 0) {
-    document.querySelector(".countdown-band p").textContent = "The celebration has begun";
+    const countdownLabel = document.querySelector(".countdown-band p");
+    if (countdownLabel) countdownLabel.textContent = "The celebration has begun";
     diff = 0;
   }
 
@@ -15,10 +16,15 @@ function updateCountdown() {
   const minutes = Math.floor((secondsTotal % 3600) / 60);
   const seconds = secondsTotal % 60;
 
-  document.getElementById("days").textContent = String(days).padStart(3, "0");
-  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+  const daysEl = document.getElementById("days");
+  const hoursEl = document.getElementById("hours");
+  const minutesEl = document.getElementById("minutes");
+  const secondsEl = document.getElementById("seconds");
+
+  if (daysEl) daysEl.textContent = String(days).padStart(3, "0");
+  if (hoursEl) hoursEl.textContent = String(hours).padStart(2, "0");
+  if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, "0");
+  if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, "0");
 }
 
 setInterval(updateCountdown, 1000);
@@ -26,10 +32,12 @@ updateCountdown();
 
 const navToggle = document.querySelector(".nav-toggle");
 const nav = document.querySelector(".nav");
+
 navToggle?.addEventListener("click", () => {
   const isOpen = nav.classList.toggle("open");
   navToggle.setAttribute("aria-expanded", String(isOpen));
 });
+
 document.querySelectorAll(".nav a").forEach((link) => {
   link.addEventListener("click", () => nav.classList.remove("open"));
 });
@@ -39,6 +47,7 @@ const observer = new IntersectionObserver((entries) => {
     if (entry.isIntersecting) entry.target.classList.add("visible");
   });
 }, { threshold: 0.15 });
+
 document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
 function getScriptUrl() {
@@ -65,19 +74,9 @@ async function submitToGoogleSheet(type, form) {
   return { ok: true };
 }
 
-  // no-cors prevents the browser from blocking the request, but it also means we cannot read the response.
-  await fetch(scriptUrl, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload)
-  });
-
-  return { ok: true };
-}
-
 function burstConfetti() {
   const colors = ["#c8a24d", "#e2c979", "#f5cdd1", "#ffffff"];
+
   for (let i = 0; i < 80; i++) {
     const piece = document.createElement("div");
     piece.className = "confetti-piece";
@@ -100,38 +99,52 @@ function showToast(message) {
 
 document.getElementById("playlistForm")?.addEventListener("submit", async (event) => {
   event.preventDefault();
+
   const form = event.currentTarget;
   const status = document.getElementById("playlistStatus");
-  status.textContent = "Sending your songs...";
+
+  if (status) status.textContent = "Sending your songs...";
+
   try {
     const result = await submitToGoogleSheet("playlist", form);
     burstConfetti();
-    status.textContent = result.localOnly
-      ? "Preview mode: add your Google Script URL to save submissions."
-      : "Thank you! Your songs were added to Ava's playlist.";
+
+    if (status) {
+      status.textContent = result.localOnly
+        ? "Preview mode: add your Google Script URL to save submissions."
+        : "Thank you! Your songs were added to Ava's playlist.";
+    }
+
     showToast("Thank you for helping create Ava's graduation soundtrack!");
     form.reset();
   } catch (error) {
     console.error(error);
-    status.textContent = "Something went wrong. Please try again.";
+    if (status) status.textContent = "Something went wrong. Please try again.";
   }
 });
 
 document.getElementById("guestbookForm")?.addEventListener("submit", async (event) => {
   event.preventDefault();
+
   const form = event.currentTarget;
   const status = document.getElementById("guestbookStatus");
-  status.textContent = "Saving your message...";
+
+  if (status) status.textContent = "Saving your message...";
+
   try {
     const result = await submitToGoogleSheet("guestbook", form);
     burstConfetti();
-    status.textContent = result.localOnly
-      ? "Preview mode: add your Google Script URL to save messages."
-      : "Thank you! Your message was saved for Ava.";
+
+    if (status) {
+      status.textContent = result.localOnly
+        ? "Preview mode: add your Google Script URL to save messages."
+        : "Thank you! Your message was saved for Ava.";
+    }
+
     showToast("Your message for Ava has been saved. Thank you!");
     form.reset();
   } catch (error) {
     console.error(error);
-    status.textContent = "Something went wrong. Please try again.";
+    if (status) status.textContent = "Something went wrong. Please try again.";
   }
 });
