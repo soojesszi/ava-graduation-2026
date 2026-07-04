@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ava Zuniga | Graduation Party 2026</title>
+  <meta name="description" content="Celebrate Ava Zuniga's Graduation Party on July 11, 2026 in Tyler, Texas. Submit songs, leave a message, and view party details." />
+  <meta property="og:title" content="Ava Zuniga | Graduation Party 2026" />
+  <meta property="og:description" content="Help us celebrate Ava and build the perfect graduation playlist." />
+  <meta property="og:image" content="assets/images/ava-portrait-close.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="confetti"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Ava Zuniga graduation homepage">AZ</a>
+    <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="#details">Details</a>
+      <a href="#playlist">Playlist</a>
+      <a href="#guestbook">Guestbook</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#rsvp" class="nav-button">RSVP</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-copy reveal">
+        <p class="script">Class of</p>
+        <h1><span>2026</span>Ava<br><em>Zuniga</em></h1>
+        <p class="eyebrow">Graduation Party</p>
+        <div class="line"></div>
+        <p class="hero-note">A night to celebrate this beautiful milestone.</p>
+        <div class="hero-actions">
+          <a href="#playlist" class="button primary">Request Songs</a>
+          <a href="#details" class="button ghost">View Details</a>
+        </div>
+      </div>
+      <div class="hero-year" aria-hidden="true">2026</div>
+    </section>
+
+    <section class="countdown-band" aria-label="Countdown to celebration">
+      <p>The celebration begins in</p>
+      <div class="countdown" id="countdown">
+        <div><strong id="days">000</strong><span>Days</span></div>
+        <div><strong id="hours">00</strong><span>Hours</span></div>
+        <div><strong id="minutes">00</strong><span>Minutes</span></div>
+        <div><strong id="seconds">00</strong><span>Seconds</span></div>
+      </div>
+    </section>
+
+    <section id="details" class="paper-section details-section">
+      <div class="section-heading reveal">
+        <p class="script">the details</p>
+        <h2>You're Invited</h2>
+      </div>
+
+      <div class="details-grid reveal">
+        <article>
+          <span class="icon">□</span>
+          <h3>Date</h3>
+          <p>Saturday<br>July 11, 2026</p>
+        </article>
+        <article>
+          <span class="icon">◷</span>
+          <h3>Time</h3>
+          <p>5:00 PM<br>to 12:00 AM</p>
+        </article>
+        <article>
+          <span class="icon">⌖</span>
+          <h3>Location</h3>
+          <p>220 N Glenwood Blvd.<br>Tyler, TX 75702</p>
+          <a class="mini-button" href="https://www.google.com/maps/search/?api=1&query=220%20N%20Glenwood%20Blvd%20Tyler%20TX%2075702" target="_blank" rel="noreferrer">Get Directions</a>
+        </article>
+        <article>
+          <span class="icon">✦</span>
+          <h3>Dress Code</h3>
+          <p>Semi-formal<br>Black, white & your best</p>
+        </article>
+      </div>
+
+      <div class="menu-card reveal">
+        <div>
+          <p class="script">Dinner</p>
+          <h3>5:00 PM – 7:00 PM</h3>
+        </div>
+        <div>
+          <p><strong>Main:</strong> Guisado de puerco, beans, rice & Mexican pasta</p>
+          <p><strong>Dessert:</strong> Cake, cupcakes & cheesecake</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="playlist" class="dark-section split-section">
+      <div class="split-copy reveal">
+        <p class="eyebrow blush">Help us create the</p>
+        <h2>Soundtrack<br><span>of the night</span></h2>
+        <p>What song will get you on the dance floor? Share up to five songs and help us make Ava's graduation celebration unforgettable.</p>
+      </div>
+
+      <form id="playlistForm" class="form-card reveal">
+        <label>
+          Your Name
+          <input type="text" name="name" placeholder="Enter your name" required />
+        </label>
+
+        <div class="song-grid">
+          <label>Song #1<input type="text" name="song1" placeholder="Song title" required /></label>
+          <label>Artist<input type="text" name="artist1" placeholder="Artist" /></label>
+
+          <label>Song #2<input type="text" name="song2" placeholder="Song title" /></label>
+          <label>Artist<input type="text" name="artist2" placeholder="Artist" /></label>
+
+          <label>Song #3<input type="text" name="song3" placeholder="Song title" /></label>
+          <label>Artist<input type="text" name="artist3" placeholder="Artist" /></label>
+
+          <label>Song #4<input type="text" name="song4" placeholder="Song title" /></label>
+          <label>Artist<input type="text" name="artist4" placeholder="Artist" /></label>
+
+          <label>Song #5<input type="text" name="song5" placeholder="Song title" /></label>
+          <label>Artist<input type="text" name="artist5" placeholder="Artist" /></label>
+        </div>
+
+        <button class="button primary" type="submit">Submit My Songs ♫</button>
+        <p class="form-status" id="playlistStatus">Your songs will be added to Ava's playlist.</p>
+      </form>
+    </section>
+
+    <section id="guestbook" class="paper-section guestbook-section">
+      <div class="photo-card reveal">
+        <img src="assets/images/ava-portrait-seated.jpg" alt="Ava Zuniga graduation portrait" />
+      </div>
+
+      <div class="guestbook-copy reveal">
+        <p class="script">leave Ava a</p>
+        <h2>Message</h2>
+        <p>Share your love, encouragement, advice, or favorite memory as Ava steps into her next chapter.</p>
+
+        <form id="guestbookForm" class="message-form">
+          <label>
+            Your Name
+            <input type="text" name="name" placeholder="Enter your name" required />
+          </label>
+          <label>
+            Your Message
+            <textarea name="message" rows="5" placeholder="Write a sweet note for Ava..." required></textarea>
+          </label>
+          <button class="button dark" type="submit">Leave a Message ✎</button>
+          <p class="form-status" id="guestbookStatus">Messages will be saved for Ava's keepsake.</p>
+        </form>
+      </div>
+
+      <div class="note-stack reveal" aria-hidden="true">
+        <div class="note">Love<br><span>So proud of you, Ava!</span></div>
+        <div class="note">Congrats<br><span>You did it!</span></div>
+        <div class="note">Proud<br><span>Dream big.</span></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery-section">
+      <div class="gallery-copy reveal">
+        <p class="eyebrow blush">Celebrate the memories</p>
+        <h2>Gallery</h2>
+        <p>Photos from the celebration will be added here after the party.</p>
+        <a class="button primary" href="#guestbook">Leave Ava Love</a>
+      </div>
+      <div class="gallery-strip reveal">
+        <img src="assets/images/ava-portrait-close.jpg" alt="Ava graduation portrait close up" />
+        <img src="assets/images/ava-cap-floating.jpg" alt="Ava graduation portrait with cap" />
+        <img src="assets/images/ava-portrait-seated.jpg" alt="Ava seated graduation portrait" />
+      </div>
+    </section>
+
+    <section id="rsvp" class="paper-section rsvp-section reveal">
+      <p class="script">rsvp</p>
+      <h2>Let Us Know You're Coming</h2>
+      <p>Use the playlist and guestbook forms above for now. If you want a separate RSVP form, we can add that next.</p>
+      <a class="button dark" href="#playlist">Add Songs</a>
+    </section>
+
+    <section class="social-section">
+      <p class="eyebrow">Follow Ava's Journey</p>
+      <div class="social-links">
+        <a href="https://www.instagram.com/zi.ava/" target="_blank" rel="noreferrer" aria-label="Ava Instagram link">Instagram</a>
+        <a href="https://www.youtube.com/@AvaZi-SooYou" target="_blank" rel="noreferrer" aria-label="Ava YouTube link">YouTube</a>
+        <a href="https://www.facebook.com/ava.zi.2025" target="_blank" rel="noreferrer" aria-label="Ava Facebook link">Facebook</a>
+        <a href="https://www.tiktok.com/@ahahazi" target="_blank" rel="noreferrer" aria-label="Ava TikTok link">TikTok</a>
+      </div>
+      <p class="tiny">Follow Ava's public pages and celebrate her next chapter.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#home">AZ</a>
+    <p>Thank you for celebrating this special milestone with Ava.</p>
+    <p class="script">Let's make it a night to remember.</p>
+  </footer>
+
+  <script>
+    window.AVA_SITE_CONFIG = {
+      // Paste your Google Apps Script Web App URL between the quotes after setup.
+      googleScriptUrl: ""
+    };
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
